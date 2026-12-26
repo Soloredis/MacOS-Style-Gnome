@@ -28,6 +28,8 @@ Made on Arch with GNOME 51. Other versions may work but haven't been tried.
 
 ## Install
 
+**Already using my Twilight-Yaru look?** Follow [Switching looks](#switching-looks) first.
+
 This is my own desktop, so it's opinionated. It changes shortcuts and turns on automatic tiling. Read the lists below first.
 
 ```bash
@@ -135,7 +137,29 @@ Run the install command again.
 
 I have two setups: [Twilight-Yaru](https://github.com/Soloredis/Gnome-Twilight-Yaru-Theme) (light blurred taskbar, dark text) and [MacOS-Style-Gnome](https://github.com/Soloredis/MacOS-Style-Gnome) (top bar and dock).
 
-**To switch, just run the other one's install command**, then log out and back in. You don't need to uninstall first. It undoes this one's settings, turns off the extensions it doesn't use, and applies its own. Most extensions are shared, so there's little to download.
+**Log out in between.** Going straight from one to the other can break tiling and leave extensions stuck off until you log out.
+
+To go from MacOS-Style-Gnome to Twilight-Yaru:
+
+**1. Remove this look and its extensions:**
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/Soloredis/MacOS-Style-Gnome/main/uninstall.sh | bash -s -- --remove-extensions
+```
+
+This deletes every extension on the list above, **including any you already had before**. Extensions that came with your system are left alone.
+
+**2. Log out and back in.**
+
+**3. Install the other look:**
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/Soloredis/Gnome-Twilight-Yaru-Theme/main/full.sh | bash
+```
+
+**4. Log out and back in again.**
+
+Going the other way? Follow the [same steps in the Twilight-Yaru README](https://github.com/Soloredis/Gnome-Twilight-Yaru-Theme#switching-looks).
 
 ## Uninstall
 
@@ -151,7 +175,7 @@ This puts back your old settings. The extensions stay on your computer, but any 
 curl -fsSL https://raw.githubusercontent.com/Soloredis/MacOS-Style-Gnome/main/uninstall.sh | bash -s -- --remove-extensions
 ```
 
-This deletes every extension on the list above, **including any you already had before**. Extensions that came with your system are left alone. You don't need this to switch looks.
+This deletes every extension on the list above, **including any you already had before**. Extensions that came with your system are left alone.
 
 Log out and back in either way.
 
