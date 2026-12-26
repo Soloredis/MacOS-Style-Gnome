@@ -143,6 +143,9 @@ $BAR/show-pinned-app-separator true
 $BAR/subtle-screen-indicators false
 $BAR/volume-mixer-enabled false
 $BAR/spotlight-enabled true
+$BAR/workspace-scroll-action 'do-nothing'
+$BAR/scroll-icon-action 'do-nothing'
+$BAR/dock/dock-workspace-scroll-action 'do-nothing'
 $BAR/windows-start-menu-enabled true
 $BAR/gnome-start-button-visible true
 $BAR/start-button-custom-icon 'theme:app-grid'

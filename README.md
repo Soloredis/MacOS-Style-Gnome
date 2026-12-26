@@ -74,7 +74,7 @@ cd Adwair && ./install.sh
 
 | Where | What |
 | --- | --- |
-| Simple Desktop | GNOME's top bar plus a dock at the bottom, 48 px icons, app grid icon opens the app menu, clock on the right, my pinned apps |
+| Simple Desktop | GNOME's top bar plus a dock at the bottom, 48 px icons, app grid icon opens the app menu, clock on the right, my pinned apps. Scrolling over the top bar or dock no longer switches workspaces, as the workspace previews do that |
 | Global Menu | App grid icon instead of a logo. Lock, restart and shut down are in the system menu, so they're hidden from Quick Settings, along with Settings, Screenshot, the battery and background apps |
 | Blur my Shell | The same blur on the top bar, dock and popups. No blur behind apps |
 | Just Perfection | Hides Activities, and the events and world clocks in the calendar. Starts on the desktop. Workspace previews always show in the overview. Double-tapping Super no longer opens the app grid |
