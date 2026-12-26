@@ -1,348 +1,160 @@
-# GNOME Customization Guide
+# MacOS-Style-Gnome
 
-My GNOME desktop customization: keybinds, extensions, and theming. Most settings are shared, and the guide covers two looks: a **Fedora look** built on the Adwair icon theme, and a **macOS look** built on the WhiteSur icon theme. Where a setting differs between the two, it's called out.
+A Mac-style **layout** for GNOME, for people who are comfortable with how a Mac is laid out: menus in a top bar, a dock at the bottom, and search on `Super` + `Space`.
 
-## Table of Contents
+![Desktop with a menu bar at the top and a dock at the bottom](screenshots/desktop.jpg)
 
-- [Screenshots](#screenshots)
-  - [Fedora Look](#fedora-look)
-  - [macOS Look](#macos-look)
-- [Custom Keybinds](#custom-keybinds)
-- [GNOME Extensions](#gnome-extensions)
-  - [Arc Menu](#arc-menu)
-  - [Blur My Shell](#blur-my-shell)
-  - [Dash to Dock](#dash-to-dock)
-  - [Global Menu for GNOME](#global-menu-for-gnome)
-  - [Kiwi (is not Apple)](#kiwi-is-not-apple)
-  - [Mosaic](#mosaic)
-  - [Rounded Window Corners Native](#rounded-window-corners-native)
-  - [Status Tray](#status-tray)
-  - [Tidy Quick Settings](#tidy-quick-settings)
-  - [V-Shell](#v-shell)
-  - [Wallpaper Slideshow](#wallpaper-slideshow)
-- [Styling](#styling)
-  - [Nautilus & Settings Styling](#nautilus--settings-styling)
-  - [Icon Themes](#icon-themes)
-  - [Sound Theme](#sound-theme)
-  - [macOS Window Buttons (Optional)](#macos-window-buttons-optional)
-  - [Flatpak Fixes](#flatpak-fixes)
+> **This doesn't use macOS icons, and that's on purpose.** It borrows the layout, not Apple's artwork. The icons are [Adwair](https://github.com/kusaida/Adwair), which keeps GNOME's own style. It isn't connected to or endorsed by Apple.
 
----
+Made on Arch with GNOME 51. Other versions may work but haven't been tried.
 
 ## Screenshots
 
-### Fedora Look
+| System menu | Quick Settings | Calendar |
+| --- | --- | --- |
+| ![System menu](screenshots/system-menu.jpg) | ![Quick Settings](screenshots/quick-settings.jpg) | ![Calendar with weather](screenshots/calendar.jpg) |
 
-![Arc Menu runner over the desktop](screenshots/arc-menu.jpg)
-*Arc Menu in runner mode, centered on screen and showing frequently used apps.*
+**Overview**
 
-![App grid with workspace thumbnails](screenshots/app-grid.jpg)
-*App grid with the Adwair icon theme and V-Shell workspace thumbnails along the top.*
+![Overview with workspaces along the top](screenshots/overview.jpg)
 
-![Files and Settings with a teal accent](screenshots/accent-colors-2.jpg)
-*The accent color carries through Files and Settings thanks to the [Nautilus & Settings styling](#nautilus--settings-styling).*
+**App menu in the dock**
 
-### macOS Look
+![App menu opened from the dock](screenshots/start-menu.jpg)
 
-![Desktop with the Apple menu open](screenshots/apple-menu.jpg)
-*Global Menu for GNOME with the Apple logo, Kiwi dock styling, and Blur My Shell.*
+**Files and Settings.** The sidebar icons follow your accent colour.
 
-![Launchpad-style app grid](screenshots/launchpad.jpg)
-*Launchpad-style app grid with the WhiteSur icon theme and workspace thumbnails hidden.*
+![Files and Settings with blue sidebar icons](screenshots/files-settings.jpg)
 
-![Quick Settings panel](screenshots/quick-settings.jpg)
-*Quick Settings trimmed down with Tidy Quick Settings.*
+## Install
 
-![Files and Settings with a blue accent](screenshots/accent-colors-1.jpg)
-*The same styling with the blue accent color.*
-
-*Also uses Arc Runner like shown in Fedora look.*
-
----
-
-## Custom Keybinds
-
-Set these in **Settings → Keyboard → Keyboard Shortcuts**:
-
-| Action       | Shortcut |
-|--------------|----------|
-| Close window | `Alt+Q`  |
-| Hide window  | `Alt+H`  |
-
-How the keybinds work together with [Mosaic](#mosaic):
-
-- With auto-tiling turned off, GNOME's native directional keys still move and split windows.
-- Maximize and Restore work in tiling mode.
-- `Super+R` enters window resize mode; use the arrow keys to resize, and hold `Shift` to resize in the opposite direction.
-- `Super+Enter` enters window management mode.
-
----
-
-## GNOME Extensions
-
-Install these with [Extension Manager](https://flathub.org/apps/com.mattjakeman.ExtensionManager) (included in the [Fedora Setup](FEDORA_SETUP.md#applications) app list).
-
-### Arc Menu
-
-First, free up `Alt+Space` (GNOME uses it for the window menu by default):
+This is my own desktop, so it's opinionated. It changes shortcuts and turns on automatic tiling. Read the lists below first.
 
 ```bash
-gsettings set org.gnome.desktop.wm.keybindings activate-window-menu "[]"
+curl -fsSL https://raw.githubusercontent.com/Soloredis/MacOS-Style-Gnome/main/install.sh | bash
 ```
 
-Settings:
+Log out and back in.
 
-- Disable the Arc Menu Super key override (Arc Menu must not take over the Super key).
-- Set the hotkey to `Alt+Space` (Mosaic uses `Super+Enter` for window management).
-- Padding: `-1`
-- Position in Panel: `2`
-- Icon Size: `16`
-- Icon: Magnifying glass
-- Menu layout: Runner
-- Runner position: Center of screen
-- Default view: Frequently used apps
-
-### Blur My Shell
-
-- Create a custom pipeline: **"Frosted Glass"** (Dual Kawase blur) with light setting `1.00`. If you'd rather not create one, use the built-in **Default (Light mode)** pipeline instead.
-- Set Dock and Popups to **Dynamic**.
-- Keep Panel set to **Static**.
-- In Panel settings, turn off **Disable in overview**.
-- Set every option to use your pipeline (Frosted Glass or Default Light mode).
-
-### Dash to Dock
-
-- Intelligent autohide: Dodge all windows
-- Remove the Applications icon
-- Disable Show volumes and devices
-- Disable keyboard shortcuts (under Behavior)
-- Enable Shrink the dash
-- Disable Show overview on startup
-
-### Global Menu for GNOME
-
-- Icon: Fedora for the [Fedora look](#fedora-look), or the Apple logo at `22px` for the [macOS look](#macos-look)
-- Disable the Help button
-
-### Kiwi (is not Apple)
-
-- Disable Panel Transparency
-- Disable Show Panel in Fullscreen on Hover
-- Disable Show Window Title
-- Move Calendar to the right
-- Indicator Style: Accent
-- Disable Show Battery %
-- Disable Caps Lock and Num Lock icons
-- Disable Panel Styling
-- Enable Menu App Styling
-- Enable Minimize Windows to Dock
-- Disable Downloads Folder in Dock (buggy)
-- Enable Launchpad Application
-- Enable Dock Styling
-- Disable everything in the **Buttons** category, unless you want macOS-style window buttons (see [macOS Window Buttons](#macos-window-buttons-optional))
-- Disable the entire **Options** category
-
-**Bug fix:** with Blur My Shell enabled, the top panel flashes when entering the overview. Run the following, then log out and back in:
+To leave general GNOME settings alone (accent colour, window buttons, shortcuts and so on), use this instead:
 
 ```bash
-cd ~/.local/share/gnome-shell/extensions/kiwi@kemma
-cp stylesheet.css stylesheet.css.bak
-sed -i 's/#panel.kiwi-panel-styled:overview {/#panel.kiwi-panel-styled-disabled:overview {/' stylesheet.css
-grep -n "kiwi-panel-styled-disabled" stylesheet.css
+curl -fsSL https://raw.githubusercontent.com/Soloredis/MacOS-Style-Gnome/main/install.sh | bash -s -- --no-desktop
 ```
 
-### Mosaic
+It downloads the extensions from [extensions.gnome.org](https://extensions.gnome.org), matched to your GNOME version, and skips any you already have. It also saves your current values for every setting it changes, so you can undo it later.
 
-- Active hint width: `2`
-- Gap width: `2`
-- Rebind focus keys to `Alt+Arrow keys`
-- Rebind Toggle tiling orientation to `Shift+Super+O`
-- Disable Move window (global keybinds)
-- Under Resizing, disable every keybind except **Toggle resize mode** (`Super+R`, then arrow keys; hold `Shift` for the opposite direction)
-- Leave all other keybinds as they are, so `Super+Alt+Arrow keys` still switches workspaces like stock GNOME
+### Icons
 
-### Rounded Window Corners Native
-
-Install it; no configuration needed. This version builds on GTK4 and is more stable.
-
-### Status Tray
-
-- Icon size: `16px`
-- Padding between icons: `16px`
-- Panel position: Right
-
-### Tidy Quick Settings
-
-Not available on extensions.gnome.org. Install it manually by following the instructions in the [tidy-quicksettings repo](https://github.com/Soloredis/tidy-quicksettings).
-
-Settings:
-
-- Hide the Power icon
-- Hide the Screenshot button
-- Hide the Settings button
-- Hide the Lock button
-- Hide the Power Menu button
-
-### V-Shell
-
-**Layout**
-
-Fine Tune Workspace Thumbnails Position: 0
-
-| Setting | Fedora look | macOS look |
-|---------|-------------|------------|
-| Thumbnails Position / Workspaces Orientation | Top Horizontal | Top Horizontal |
-| Workspace Thumbnails Max Scale – App View | `6` | `0` |
-| Workspace Thumbnails Max Scale – Search | `6` | `0` |
-| Fine Tune Workspace Thumbnails Position | `0` | `0` |
-
-**Appearance**
-
-- Disable Show Wallpaper
-
-**App Grid**
-
-- App Grid Page Width Scale: `70`
-- App Grid Page Height Scale: `100`
-
-**Behavior**
-
-- App Grid Animation: Bottom to Top
-- Startup State: Desktop
-- Workspace Switcher Animation: Default
-
-**Misc**
-
-- Enable Smooth App Grid Animations
-
-### Wallpaper Slideshow
-
-- Set the slideshow directory.
-- Set the Bing directory to the same folder as the slideshow.
-- Slide duration: 24 hours
-- Disable Use Absolute Time Elapsed for Slide Duration
-- Sort by: Oldest date
-
----
-
-## Styling
-
-### Nautilus & Settings Styling
-
-Adds accent-colored sidebar icons, striped list rows, and a translucent Files sidebar. Running it again replaces the previous version instead of duplicating it.
-
-```bash
-mkdir -p ~/.config/gtk-4.0
-sed -i '/Custom tweaks: begin/,/Custom tweaks: end/d' ~/.config/gtk-4.0/gtk.css 2>/dev/null
-cat >> ~/.config/gtk-4.0/gtk.css << 'EOF'
-/* Custom tweaks: begin */
-/* Blue sidebar icons */
-window.nautilus-window placessidebar row box > image:first-child { color: @accent_bg_color; }
-
-/* Accent-colored sidebar icons in other apps, like Settings */
-.navigation-sidebar image { color: @accent_bg_color; opacity: 1; }
-
-/* Alternating row stripes in list views, matching the sidebar */
-columnview > listview > row:nth-child(even):not(:selected):not(:hover) {
-  background-color: @sidebar_bg_color;
-}
-
-/* Slightly stronger hover so it stands out from the stripes */
-columnview > listview > row:hover:not(:selected) {
-  background-color: alpha(currentColor, 0.08);
-}
-
-/* Translucent Files sidebar */
-.nautilus-window { background-color: transparent; }
-.nautilus-window .sidebar-pane { background-color: alpha(@sidebar_bg_color, 0.95); }
-.nautilus-window overlay-split-view > widget:not(.sidebar-pane) { background-color: @view_bg_color; }
-/* Custom tweaks: end */
-EOF
-gsettings set org.gnome.desktop.interface accent-color 'blue'
-nautilus -q
-pkill -f gnome-control-center
-```
-
-The script sets the accent to blue, but the styling follows whatever accent you pick in **Settings → Appearance**.
-
-**To remove:**
-
-```bash
-sed -i '/Custom tweaks: begin/,/Custom tweaks: end/d' ~/.config/gtk-4.0/gtk.css && gsettings reset org.gnome.desktop.interface accent-color && nautilus -q; pkill -f gnome-control-center
-```
-
-### Icon Themes
-
-Pick one, depending on which look you want.
-
-**Fedora look: Adwair**
-
-[Adwair](https://github.com/kusaida/Adwair) by kusaida:
+Adwair isn't downloaded for you. Install it first and the setup selects it:
 
 ```bash
 git clone --depth 1 https://github.com/kusaida/Adwair.git
-cd Adwair
-chmod +x install.sh
-./install.sh
+cd Adwair && ./install.sh
 ```
 
-**macOS look: WhiteSur**
+## What it sets up
 
-Download the icon theme from [GNOME Look](https://www.gnome-look.org/p/1405756), then extract it into your local icons folder (the first command creates the folder if it doesn't exist):
+### Extensions
+
+| Extension | What it does here |
+| --- | --- |
+| Simple Desktop (Simple Taskbar) | The dock, the app menu and `Super` + `Space` search (required) |
+| Global Menu for GNOME | The menus and system menu in the top bar (required) |
+| Blur my Shell | Blur on the top bar, dock and popups (required) |
+| Sanket | Tidier calendar with weather, and notifications |
+| Just Perfection | Hides parts of GNOME this doesn't need |
+| Mosaic | Automatic tiling |
+| Rounded Window Corners Native | Rounded corners on every window |
+| Workspace Indicator | Workspace previews in the top bar |
+| AppIndicator and KStatusNotifierItem Support | Tray icons |
+| Caffeine | Keeps the screen awake when you want it to |
+
+### Settings
+
+| Where | What |
+| --- | --- |
+| Simple Desktop | GNOME's top bar plus a dock at the bottom, 48 px icons, app grid icon opens the app menu, clock on the right, my pinned apps |
+| Global Menu | App grid icon instead of a logo. Lock, restart and shut down are in the system menu, so they're hidden from Quick Settings, along with Settings, Screenshot, the battery and background apps |
+| Blur my Shell | The same blur on the top bar, dock and popups. No blur behind apps |
+| Just Perfection | Hides Activities, and the events and world clocks in the calendar. Starts on the desktop. Workspace previews always show in the overview. Double-tapping Super no longer opens the app grid |
+| Mosaic | Tiles windows automatically, 2 px gaps, 4 px border, no panel icon, resize shortcuts off |
+| Files and Settings | Accent-coloured sidebar icons, slightly stronger hover, slightly see-through Files sidebar |
+| GNOME | Dark style, blue accent, minimise and maximise buttons, no hot corner, no edge tiling (Mosaic does that) |
+
+If you have a laptop, turn **Hide battery** off in Global Menu's settings to see your battery level.
+
+The Files and Settings changes go in a marked block in `~/.config/gtk-4.0/gtk.css`. Anything else in that file is left alone.
+
+### Shortcuts
+
+| Keys | Does |
+| --- | --- |
+| `Super` | Overview and search |
+| `Super` + `Space` | Quick search |
+| `Alt` + arrows | Move focus between windows |
+| `Alt` + `Q` | Close window |
+| `Alt` + `H` | Minimise window |
+| `Super` + `Shift` + `S` | Screenshot |
+| `Super` + `Shift` + `O` | Change tile direction |
+
+- `Alt` + `Left` and `Alt` + `Right` normally mean Back and Forward in browsers and Files. With this setup they move between windows instead.
+- `Super` + `Space` normally switches keyboard layouts. If you use more than one, pick another shortcut for that in Settings.
+
+## Ubuntu + GNOME 50
+
+Ubuntu adds its own dock and tiling, and both get in the way here. I suggest turning them off:
+
+**Ubuntu Dock.** Otherwise you'll have two docks.
 
 ```bash
-mkdir -p ~/.local/share/icons
-tar -xf ~/Downloads/01-WhiteSur.tar.xz -C ~/.local/share/icons/
+gnome-extensions disable ubuntu-dock@ubuntu.com
 ```
 
-If your download has a different file name, use that instead. You can also extract it with your file manager and move the folder into `~/.local/share/icons` manually.
-
-To match, open the [Global Menu for GNOME](#global-menu-for-gnome) settings, change the icon to the **Apple logo**, and set the icon size to `22px`.
-
-**Apply the theme**
-
-Open **GNOME Tweaks → Appearance → Icons** and select the theme. Alternatively, set it from the terminal (replace `THEME_NAME` with the theme's folder name in `~/.local/share/icons`):
+**Enhanced Tiling.** It does the same job as Mosaic, and the two can clash.
 
 ```bash
-gsettings set org.gnome.desktop.interface icon-theme 'THEME_NAME'
+gnome-extensions disable tiling-assistant@ubuntu.com
 ```
 
-### Sound Theme
-
-I use the Yaru sound theme (from Ubuntu), available in the Fedora repos:
+**Rounded corners on GNOME 50** (Ubuntu 26.04). This installs Rounded Window Corners Native. If it doesn't work properly on GNOME 50, use [Rounded Window Corners Reborn](https://extensions.gnome.org/extension/7048/rounded-window-corners-reborn/) instead. Turn Native off first, so you aren't running both:
 
 ```bash
-sudo dnf install yaru-sound-theme
+gnome-extensions disable rounded-window-corners@ztrahmet.github.io
 ```
 
-Then select **Yaru** as the sound theme in **GNOME Tweaks**, or set it from the terminal:
+Then install Reborn from Extension Manager.
+
+To get any of these back, run the same command with `enable`. The installer reminds you about the dock and Enhanced Tiling, but doesn't turn them off for you. I haven't tested this on Ubuntu.
+
+## Update
+
+Run the install command again.
+
+## Switching looks
+
+I have two setups: [Twilight-Yaru](https://github.com/Soloredis/Gnome-Twilight-Yaru-Theme) (light blurred taskbar, dark text) and [MacOS-Style-Gnome](https://github.com/Soloredis/MacOS-Style-Gnome) (top bar and dock).
+
+**To switch, just run the other one's install command**, then log out and back in. You don't need to uninstall first. It undoes this one's settings, turns off the extensions it doesn't use, and applies its own. Most extensions are shared, so there's little to download.
+
+## Uninstall
 
 ```bash
-gsettings set org.gnome.desktop.sound theme-name 'Yaru'
+curl -fsSL https://raw.githubusercontent.com/Soloredis/MacOS-Style-Gnome/main/uninstall.sh | bash
 ```
 
-### macOS Window Buttons (Optional)
+This puts back your old settings. The extensions stay on your computer, but any this turned on are turned off again.
 
-For macOS-style window buttons, enable Kiwi's **Buttons** category. Leave the defaults, but turn on the Firefox option. Log out and back in to apply.
-
-Extension Manager runs as a Flatpak, so give it read-only access to your GTK4 config and Kiwi's folder:
+**To delete the extensions as well:**
 
 ```bash
-flatpak override --user --filesystem=xdg-config/gtk-4.0:ro --filesystem=$HOME/.local/share/gnome-shell/extensions/kiwi@kemma:ro com.mattjakeman.ExtensionManager
+curl -fsSL https://raw.githubusercontent.com/Soloredis/MacOS-Style-Gnome/main/uninstall.sh | bash -s -- --remove-extensions
 ```
 
-### Flatpak Fixes
+This deletes every extension on the list above, **including any you already had before**. Extensions that came with your system are left alone. You don't need this to switch looks.
 
-These force the apps to run through XWayland instead of native Wayland.
+Log out and back in either way.
 
-Prism Launcher:
+## Older versions
 
-```bash
-flatpak override --user --nosocket=wayland org.prismlauncher.PrismLauncher
-```
-
-Obsidian:
-
-```bash
-flatpak override --user --nosocket=wayland md.obsidian.Obsidian
-```
+My earlier guide, built on Arc Menu, Dash to Dock, Kiwi and V-Shell, is in [docs/older-setup.md](docs/older-setup.md).
