@@ -151,6 +151,7 @@ $BAR/windows-start-menu-enabled true
 $BAR/gnome-start-button-visible true
 $BAR/start-button-custom-icon 'theme:app-grid'
 $BAR/start-menu-super-key false
+$BAR/start-menu-power-options-enabled false
 $BAR/start-menu-pinned-apps ['discord.desktop', 'com.unity.UnityHub.desktop', 'com.jetbrains.Rider.desktop', 'org.gnome.TextEditor.desktop', 'org.kde.krita.desktop', 'com.bitwig.BitwigStudio.desktop', 'org.gnome.Characters.desktop', 'org.gnome.Calculator.desktop', 'org.gnome.clocks.desktop', 'com.mattjakeman.ExtensionManager.desktop', 'org.gnome.SystemMonitor.desktop', 'org.gnome.Logs.desktop', 'org.libreoffice.LibreOffice.base.desktop', 'org.libreoffice.LibreOffice.calc.desktop', 'org.libreoffice.LibreOffice.impress.desktop', 'org.libreoffice.LibreOffice.draw.desktop', 'arch-update.desktop', 'org.gnome.Software.desktop', 'io.github.kolunmi.Bazaar.desktop']
 $BAR/panel-theme reset
 $BAR/panel-theme-follow-system reset
@@ -357,6 +358,7 @@ fi
 
 echo
 echo "All done. Log out and back in to finish, then set your city in the GNOME Weather app."
+echo "To log out: gnome-session-quit --logout"
 }
 
 main "$@"

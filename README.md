@@ -36,7 +36,13 @@ This is my own desktop, so it's opinionated. It changes shortcuts and turns on a
 curl -fsSL https://raw.githubusercontent.com/Soloredis/MacOS-Style-Gnome/main/install.sh | bash
 ```
 
-Log out and back in, then add your city in the GNOME Weather app to see the weather in the calendar. If you don't have GNOME Weather, install it first.
+Then log out and back in. This isn't optional, because Global Menu only loads when you log in:
+
+```bash
+gnome-session-quit --logout
+```
+
+To see the weather in the calendar, add your city in the GNOME Weather app. If you don't have GNOME Weather, install it first.
 
 To leave general GNOME settings alone (accent colour, window buttons, shortcuts and so on), use this instead:
 
@@ -76,7 +82,7 @@ cd Adwair && ./install.sh
 
 | Where | What |
 | --- | --- |
-| Simple Desktop | GNOME's top bar plus a dock at the bottom, 48 px icons, app grid icon opens the app menu, clock on the right, my pinned apps. Starts on the desktop. Scrolling over the top bar or dock no longer switches workspaces, as the workspace previews do that |
+| Simple Desktop | GNOME's top bar plus a dock at the bottom, 48 px icons, app grid icon opens the app menu, clock on the right, my pinned apps. Starts on the desktop. No power button in the app menu, as the system menu has those. Scrolling over the top bar or dock no longer switches workspaces, as the workspace previews do that |
 | Global Menu | App grid icon instead of a logo. Lock, restart and shut down are in the system menu, so they're hidden from Quick Settings, along with Settings, Screenshot, the battery and background apps |
 | Blur my Shell | The same blur on the top bar, dock and popups. No blur behind apps |
 | Sanket | One narrow column: the date, the calendar, then the weather. Calendar events are hidden, and notifications are in Quick Settings |
@@ -88,6 +94,16 @@ cd Adwair && ./install.sh
 If you have a laptop, turn **Hide battery** off in Global Menu's settings to see your battery level.
 
 The Files and Settings changes go in a marked block in `~/.config/gtk-4.0/gtk.css`. Anything else in that file is left alone.
+
+### Logging out
+
+The system menu has Sleep, Restart, Shut Down and Lock Screen, but no Log Out. To log out, run this:
+
+```bash
+gnome-session-quit --logout
+```
+
+If you'd rather have it in the menu, turn on **Log Out** in Global Menu's settings.
 
 ### Shortcuts
 
