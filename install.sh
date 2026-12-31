@@ -231,6 +231,9 @@ fi
 
 # If the other look is installed, put back what it changed before applying this one.
 # Otherwise its settings would be saved here as "yours" and never get undone.
+# The extension lists are the exception. Both looks share most extensions, and
+# turning those off and straight back on can leave GNOME with them stuck off. So the
+# original lists are only noted here, and the current ones are edited once, at the end.
 undo_look() {
   local dir="$HOME/.local/share/$1" marker="$2" name="$3" key value
   local css="$HOME/.config/gtk-4.0/gtk.css"
@@ -241,7 +244,9 @@ undo_look() {
   dconf write "$mode_change" true
   while read -r key value; do
     [ -n "$key" ] || continue
-    if [ "$value" = reset ]; then
+    if [ "$key" = "$ENABLED" ] || [ "$key" = "$DISABLED" ]; then
+      grep -q "^$key " "$BACKUP" || echo "$key $value" >>"$BACKUP"
+    elif [ "$value" = reset ]; then
       dconf reset "$key"
     else
       dconf write "$key" "$value"
@@ -258,6 +263,8 @@ undo_look() {
   rm -f "$dir/previous-settings" "$dir/previous-app-tweaks.css"
   rmdir "$dir" 2>/dev/null || true
 }
+mkdir -p "$STATE_DIR"
+touch "$BACKUP"
 undo_look gnome-darktext gnome-darktext Twilight-Yaru
 
 # Remember each old value once, so running this again doesn't overwrite it.
@@ -268,8 +275,6 @@ remember() {
     echo "$1 ${old:-reset}" >>"$BACKUP"
   fi
 }
-mkdir -p "$STATE_DIR"
-touch "$BACKUP"
 remember "$ENABLED"
 remember "$DISABLED"
 while read -r key _; do
