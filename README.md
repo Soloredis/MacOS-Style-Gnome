@@ -163,29 +163,25 @@ Then log out and back in.
 
 I have two setups: [Twilight-Yaru](https://github.com/Soloredis/Gnome-Twilight-Yaru-Theme) (light blurred taskbar, dark text) and [MacOS-Style-Gnome](https://github.com/Soloredis/MacOS-Style-Gnome) (top bar and dock).
 
-**Log out in between.** Going straight from one to the other can break tiling and leave extensions stuck off until you log out.
+They share nine of their ten extensions, so you don't need to uninstall anything first. To go from MacOS-Style-Gnome to Twilight-Yaru:
 
-To go from MacOS-Style-Gnome to Twilight-Yaru:
-
-**1. Remove this look and its extensions:**
-
-```bash
-curl -fsSL https://raw.githubusercontent.com/Soloredis/MacOS-Style-Gnome/main/uninstall.sh | bash -s -- --remove-extensions
-```
-
-This deletes every extension on the list above, **including any you already had before**. Extensions that came with your system are left alone.
-
-**2. Log out and back in.**
-
-**3. Install the other look:**
+**1. Install the other look:**
 
 ```bash
 curl -fsSL https://raw.githubusercontent.com/Soloredis/Gnome-Twilight-Yaru-Theme/main/full.sh | bash
 ```
 
-**4. Log out and back in again.**
+It undoes this look's settings before applying its own.
 
-Going the other way? Follow the [same steps in the Twilight-Yaru README](https://github.com/Soloredis/Gnome-Twilight-Yaru-Theme#switching-looks).
+**2. Log out and back in.** Do this every time you switch. Some things may look wrong until you do.
+
+```bash
+gnome-session-quit --logout
+```
+
+**If an extension is still off or something looks broken after that,** [uninstall this look and its extensions](#uninstall), log out and back in, then run step 1 again.
+
+Going the other way? See [Switching looks in the Twilight-Yaru README](https://github.com/Soloredis/Gnome-Twilight-Yaru-Theme#switching-looks).
 
 ## Uninstall
 
