@@ -22,12 +22,12 @@ remove_extensions() {
   for uuid in \
     blur-my-shell@aunetx \
     simple-taskbar@sultech \
-    just-perfection-desktop@just-perfection \
+    gnome-ui-tune@itstime.tech \
     gnome-mosaic@jardon.github.com \
     rounded-window-corners@ztrahmet.github.io \
     workspace-indicator@gnome-shell-extensions.gcampax.github.com \
     appindicatorsupport@rgcjonas.gmail.com \
-    caffeine@patapon.info \
+    user-theme@gnome-shell-extensions.gcampax.github.com \
     globalmenu@ShiroOSL.github.io \
     sanket@narkagni; do
     dir="$HOME/.local/share/gnome-shell/extensions/$uuid"

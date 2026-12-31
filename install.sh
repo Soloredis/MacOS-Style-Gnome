@@ -98,12 +98,12 @@ simple-taskbar@sultech required Simple Desktop
 globalmenu@ShiroOSL.github.io required Global Menu
 blur-my-shell@aunetx required Blur my Shell
 sanket@narkagni optional Sanket
-just-perfection-desktop@just-perfection optional Just Perfection
+gnome-ui-tune@itstime.tech optional Gnome 4x, 5x UI Improvements
+user-theme@gnome-shell-extensions.gcampax.github.com optional User Themes
 gnome-mosaic@jardon.github.com optional Mosaic
 rounded-window-corners@ztrahmet.github.io optional Rounded Window Corners Native
 workspace-indicator@gnome-shell-extensions.gcampax.github.com optional Workspace Indicator
 appindicatorsupport@rgcjonas.gmail.com optional AppIndicator Support
-caffeine@patapon.info optional Caffeine
 EOF
 
 # Path, then value ("reset" means the default).
@@ -137,7 +137,8 @@ $BAR/panel-button-padding 12
 $BAR/clock-position 'right'
 $BAR/icon-size 48
 $BAR/hide-dash-enabled false
-$BAR/launch-to-desktop-enabled false
+$BAR/launch-to-desktop-enabled true
+$BAR/dock/dock-launch-to-desktop-enabled true
 $BAR/show-desktop-button-visible false
 $BAR/show-pinned-app-separator true
 $BAR/subtle-screen-indicators false
@@ -167,6 +168,14 @@ $EXT/globalmenu/logo-custom-icon-path '/usr/share/icons/Adwaita/symbolic/actions
 $EXT/globalmenu/logo-icon-size 22
 $EXT/globalmenu/hide-overview-button true
 $EXT/globalmenu/show-log-out false
+$EXT/globalmenu/show-indicator true
+$EXT/globalmenu/menu-app-enabled true
+$EXT/globalmenu/menu-file-enabled true
+$EXT/globalmenu/menu-edit-enabled true
+$EXT/globalmenu/menu-view-enabled true
+$EXT/globalmenu/menu-go-enabled true
+$EXT/globalmenu/menu-window-enabled true
+$EXT/globalmenu/menu-help-enabled true
 $EXT/globalmenu/hide-qs-background-apps true
 $EXT/globalmenu/hide-qs-battery true
 $EXT/globalmenu/hide-qs-lock true
@@ -175,14 +184,10 @@ $EXT/globalmenu/hide-qs-power-menu true
 $EXT/globalmenu/hide-qs-screenshot true
 $EXT/globalmenu/hide-qs-settings true
 $EXT/sanket/calendar-layout 'stacked'
-$EXT/just-perfection/activities-button false
-$EXT/just-perfection/events-button false
-$EXT/just-perfection/world-clock false
-$EXT/just-perfection/weather reset
-$EXT/just-perfection/double-super-to-appgrid false
-$EXT/just-perfection/startup-status 0
-$EXT/just-perfection/workspace-switcher-should-show true
-$EXT/just-perfection/workspace-switcher-size 14
+$EXT/sanket/notification-layout 'merged'
+$EXT/sanket/show-date-header true
+$EXT/sanket/show-events false
+$EXT/sanket/show-setup-hints false
 $EXT/gnome-mosaic/tile-by-default true
 $EXT/gnome-mosaic/show-indicator false
 $EXT/gnome-mosaic/gap-inner uint32 2
@@ -310,8 +315,10 @@ list="$(dconf read "$ENABLED")"
 list="${list#@as }"
 list="${list#[}"
 list="${list%]}"
-# These belong to Twilight-Yaru and would get in the way here.
-for uuid in simple-weather@romanlefler.com user-theme@gnome-shell-extensions.gcampax.github.com; do
+# Weather or Not belongs to Twilight-Yaru and would get in the way here.
+# Earlier versions of this setup used the last two, and they clash with what replaced them.
+for uuid in weatherornot@somepaulo.github.io \
+  just-perfection-desktop@just-perfection simple-weather@romanlefler.com; do
   list="$(sed "s/'$uuid'\(, \)\{0,1\}//; s/, $//" <<<"$list")"
 done
 for uuid in "${ready[@]}"; do
@@ -349,7 +356,7 @@ if [ -d /usr/share/gnome-shell/extensions/tiling-assistant@ubuntu.com ]; then
 fi
 
 echo
-echo "All done. Log out and back in to finish."
+echo "All done. Log out and back in to finish, then set your city in the GNOME Weather app."
 }
 
 main "$@"

@@ -36,7 +36,7 @@ This is my own desktop, so it's opinionated. It changes shortcuts and turns on a
 curl -fsSL https://raw.githubusercontent.com/Soloredis/MacOS-Style-Gnome/main/install.sh | bash
 ```
 
-Log out and back in.
+Log out and back in, then add your city in the GNOME Weather app to see the weather in the calendar. If you don't have GNOME Weather, install it first.
 
 To leave general GNOME settings alone (accent colour, window buttons, shortcuts and so on), use this instead:
 
@@ -64,22 +64,23 @@ cd Adwair && ./install.sh
 | Simple Desktop (Simple Taskbar) | The dock, the app menu and `Super` + `Space` search (required) |
 | Global Menu for GNOME | The menus and system menu in the top bar (required) |
 | Blur my Shell | Blur on the top bar, dock and popups (required) |
-| Sanket | Tidier calendar with weather, and notifications |
-| Just Perfection | Hides parts of GNOME this doesn't need |
+| Sanket | Narrow calendar with weather, and notifications in Quick Settings |
+| Gnome 4x, 5x UI Improvements | Bigger workspace previews in the overview |
+| User Themes | Loads shell themes. This look uses GNOME's own, so it's here if you want to add one |
 | Mosaic | Automatic tiling |
 | Rounded Window Corners Native | Rounded corners on every window |
 | Workspace Indicator | Workspace previews in the top bar |
 | AppIndicator and KStatusNotifierItem Support | Tray icons |
-| Caffeine | Keeps the screen awake when you want it to |
 
 ### Settings
 
 | Where | What |
 | --- | --- |
-| Simple Desktop | GNOME's top bar plus a dock at the bottom, 48 px icons, app grid icon opens the app menu, clock on the right, my pinned apps. Scrolling over the top bar or dock no longer switches workspaces, as the workspace previews do that |
+| Simple Desktop | GNOME's top bar plus a dock at the bottom, 48 px icons, app grid icon opens the app menu, clock on the right, my pinned apps. Starts on the desktop. Scrolling over the top bar or dock no longer switches workspaces, as the workspace previews do that |
 | Global Menu | App grid icon instead of a logo. Lock, restart and shut down are in the system menu, so they're hidden from Quick Settings, along with Settings, Screenshot, the battery and background apps |
 | Blur my Shell | The same blur on the top bar, dock and popups. No blur behind apps |
-| Just Perfection | Hides Activities, and the events and world clocks in the calendar. Starts on the desktop. Workspace previews always show in the overview. Double-tapping Super no longer opens the app grid |
+| Sanket | One narrow column: the date, the calendar, then the weather. Calendar events are hidden, and notifications are in Quick Settings |
+| UI Improvements | Workspace previews always show in the overview, at double GNOME's usual size. The search box stays hidden until you start typing. These are its defaults |
 | Mosaic | Tiles windows automatically, 2 px gaps, 4 px border, no panel icon, resize shortcuts off |
 | Files and Settings | Accent-coloured sidebar icons, slightly stronger hover, slightly see-through Files sidebar |
 | GNOME | Dark style, blue accent, minimise and maximise buttons, no hot corner, no edge tiling (Mosaic does that) |
@@ -132,6 +133,15 @@ To get any of these back, run the same command with `enable`. The installer remi
 ## Update
 
 Run the install command again.
+
+**Installed this before 31 December 2026?** Just Perfection and Caffeine aren't part of it any more. Updating turns Just Perfection off, because it clashes with what replaced it, and leaves Caffeine alone. To delete any you don't want:
+
+```bash
+gnome-extensions uninstall just-perfection-desktop@just-perfection
+gnome-extensions uninstall caffeine@patapon.info
+```
+
+Then log out and back in.
 
 ## Switching looks
 
